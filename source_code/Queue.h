@@ -1,119 +1,62 @@
+// A simple queue implementation
 #include <iostream>
 using namespace std;
 
-// هيكل بيمثل كل خانة في المتاهة
-struct Cell {
-    int r, c;
-};
+const int QUEUE_MAX = MAX_NODES;
 
-// ===== Queue Implementation =====
-const int MAX_SIZE = 100;
-Cell queueArr[MAX_SIZE];
-int front = -1, rear = -1;
+static cell queueArr[QUEUE_MAX];
+static int  front = 0;
+static int  rear  = 0;
+static int  qcount      = 0;
 
-bool isEmpty() {
-    return (front == -1 || front > rear);
-}
-
-bool isFull() {
-    return (rear == MAX_SIZE - 1);
-}
-
-void enqueue(Cell val) {
-    if (isFull()) {
-        cout << "Queue Overflow\n";
-        return;
+// insert at the rear , it wraps to the start when it reaches the end
+bool enqueue(const cell& cellValue) {
+    if (qcount >= QUEUE_MAX) {
+        cout << "[QUEUE] enqueue failed: the queue is full (capacity = "
+             << QUEUE_MAX << ")." << endl;
+        return false;
     }
-    if (front == -1)
-        front = 0;
-    rear++;
-    queueArr[rear] = val;
+    queueArr[rear] = cellValue;
+    rear = (rear + 1) % QUEUE_MAX;
+    ++qcount;
+    return true;
 }
 
-Cell dequeue() {
-    if (isEmpty()) {
-        cout << "Queue Underflow\n";
-        return {-1, -1};
+// remove the front element
+bool dequeue(cell& dequeuedCell) {
+    if (qcount == 0) {
+        cout << "[QUEUE] dequeue failed: the queue is empty." << endl;
+        return false;
     }
-    Cell item = queueArr[front];
-    front++;
-    if (front > rear) { // Reset queue
-        front = rear = -1;
+    dequeuedCell = queueArr[front];
+    front = (front + 1) % QUEUE_MAX;
+    --qcount;
+    return true;
+}
+
+// return the front element without removing it
+bool getFront(cell& frontCell) {
+    if (qcount == 0) {
+        cout << "[QUEUE] getFront failed: the queue is empty." << endl;
+        return false;
     }
-    return item;
+    frontCell = queueArr[front];
+    return true;
 }
 
-Cell peek() {
-    if (isEmpty()) return {-1, -1};
-    return queueArr[front];
+// check if the queue is empty
+bool isQueueEmpty() {
+    return qcount == 0;
 }
 
-Cell getRear() {
-    if (isEmpty()) return {-1, -1};
-    return queueArr[rear];
+// number of elements in the queue
+int queueSize() {
+    return qcount;
 }
 
-int size() {
-    if (isEmpty()) return 0;
-    return (rear - front + 1);
-}
-
-// ===== كود حل المتاهة باستخدام الـ Queue =====
-const int ROWS = 5, COLS = 5;
-
-// 0 = طريق مفتوح | 1 = حيطة (Wall)
-int maze[ROWS][COLS] = {
-    {0, 1, 0, 0, 0},
-    {0, 1, 0, 1, 0},
-    {0, 0, 0, 1, 0},
-    {1, 1, 0, 0, 0},
-    {0, 0, 0, 1, 0}
-};
-
-bool visited[ROWS][COLS] = {false};
-
-// الاتجاهات الأربعة: فوق، تحت، شمال، يمين
-int dRow[] = {-1, 1, 0, 0};
-int dCol[] = {0, 0, -1, 1};
-
-bool isValid(int r, int c) {
-    return (r >= 0 && r < ROWS && c >= 0 && c < COLS && 
-            maze[r][c] == 0 && !visited[r][c]);
-}
-
-void solveMaze(Cell start, Cell end) {
-    enqueue(start);
-    visited[start.r][start.c] = true;
-
-    while (!isEmpty()) {
-        Cell current = dequeue(); // اسحب الخانة اللي عليها الدور
-        cout << "Visiting: (" << current.r << ", " << current.c << ") | Queue Size: " << size() << endl;
-
-        // لو وصلنا للنهاية
-        if (current.r == end.r && current.c == end.c) {
-            cout << "\n>>> مبروك! وصلنا لمخرج المتاهة بنجاح <<<\n";
-            return;
-        }
-
-        // جرب الـ 4 اتجاهات وحط المتاح في الـ Queue
-        for (int i = 0; i < 4; i++) {
-            int nextR = current.r + dRow[i];
-            int nextC = current.c + dCol[i];
-
-            if (isValid(nextR, nextC)) {
-                visited[nextR][nextC] = true;
-                enqueue({nextR, nextC});
-            }
-        }
-    }
-
-    cout << "\n>>> للأسف مفيش طريق للخروج من المتاهة <<<\n";
-}
-
-int main() {
-    Cell start = {0, 0}; // نقطة البداية
-    Cell end = {4, 4};   // نقطة النهاية
-
-    solveMaze(start, end);
-    return 0;
+// clear the queue
+void resetQueue() {
+    front = 0;
+    rear  = 0;
+    qcount      = 0;
 }
