@@ -17,7 +17,7 @@ void setTreeQuiet(bool isQuiet) {
     treeQuiet = isQuiet;
 }
 
-// cell structure : one record of a maze cell
+
 struct cell {
     int row;
     int column;

@@ -130,7 +130,7 @@ bool runBFS() {
 
     if (pathWasFound) {
         int pathLength = buildBFSPath(endCell);
-        cout << "[BFS] Path found (shortest path in an unweighted maze)." << endl;
+        cout << "[BFS] Path found" << endl;
         cout << "[BFS] Visited cells = " << visitedCount
              << " , path length = " << pathLength << " cells." << endl;
         printBFSPath(endCell);
