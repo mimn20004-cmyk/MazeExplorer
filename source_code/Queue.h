@@ -12,7 +12,7 @@ static int  qcount      = 0;
 // insert at the rear , it wraps to the start when it reaches the end
 bool enqueue(const cell& cellValue) {
     if (qcount >= QUEUE_MAX) {
-        cout << "the queue is overflow capacity = " << QUEUE_MAX << endl;
+        cout << "[QUEUE] enqueue failed: the queue is full capacity = " << QUEUE_MAX << endl;
         return false;
     }
     queueArr[rear] = cellValue;
