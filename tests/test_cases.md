@@ -2,7 +2,29 @@
 
 كل ملف `input_*.txt` فيه أرقام المنيو بالترتيب (إدخال واحد في كل سطر).
 
+## How to run
 
+```bash
+cd Source_Code
+g++ -std=c++17 -Wall -Wextra -o MazeExplorer main.cpp
+./MazeExplorer < ../Tests/input_1_crud.txt
+```
+
+**اختبر أي حالة باليد:** اكتب المفاتيح سطر ورا سطر (الإحداثيات كل واحدة في سطر):
+
+```bash
+./MazeExplorer
+1        # display the maze
+2        # DFS
+5        # search in the BST
+1        # row 1
+1        # column 1
+0        # exit
+```
+
+أو مرّرها كملف واحد: `printf '1\n2\n5\n1\n1\n0\n' | ./MazeExplorer`.
+
+---
 
 ## Test table
 
