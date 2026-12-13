@@ -1,6 +1,3 @@
-// Maze.h : the maze grid and the shared state (member 5)
-// include this file after BST.h , Stack.h , Queue.h , LinkedList.h   (no include guards)
-
 #include <iostream>
 using namespace std;
 
@@ -22,7 +19,6 @@ static cell  endCell;
 
 static Node* root = NULL;
 
-// set the maze size and clear the grid
 bool setMazeSize(int rows, int columns) {
     if (rows <= 0 || rows > MAX_MAZE || columns <= 0 || columns > MAX_MAZE) {
         cout << "[MAZE] Invalid maze size " << rows << " x " << columns
@@ -42,12 +38,10 @@ bool setMazeSize(int rows, int columns) {
     return true;
 }
 
-// check if the cell is inside the maze
 bool isInside(int row, int column) {
     return (row >= 0 && row < mazeRows && column >= 0 && column < mazeColumns);
 }
 
-// write a symbol in one cell
 bool setCell(int row, int column, char symbol) {
     if (!isInside(row, column)) {
         cout << "[MAZE] Invalid cell (" << row << "," << column << ")" << endl;
@@ -58,7 +52,6 @@ bool setCell(int row, int column, char symbol) {
     return true;
 }
 
-// read the symbol of one cell
 char getCell(int row, int column) {
     if (!isInside(row, column)) {
         return WALL;
@@ -66,7 +59,6 @@ char getCell(int row, int column) {
     return show[row][column];
 }
 
-// set the start point
 bool setStart(int row, int column) {
     if (!isInside(row, column)) {
         cout << "[MAZE] Start point (" << row << "," << column
@@ -86,7 +78,6 @@ bool setStart(int row, int column) {
     return true;
 }
 
-// set the end point
 bool setEnd(int row, int column) {
     if (!isInside(row, column)) {
         cout << "[MAZE] End point (" << row << "," << column
@@ -106,17 +97,14 @@ bool setEnd(int row, int column) {
     return true;
 }
 
-// return the start point
 cell getStart() {
     return startCell;
 }
 
-// return the end point
 cell getEnd() {
     return endCell;
 }
 
-// print the maze with its legend
 void displayMaze() {
     if (mazeRows == 0 || mazeColumns == 0) {
         cout << "[MAZE] There is no maze loaded yet." << endl;
@@ -147,7 +135,6 @@ void displayMaze() {
          << " final path" << endl;
 }
 
-// return the walkable neighbours : up , down , left , right
 int getNeighbors(int row, int column, cell neighbors[4]) {
     const int rowMove[4]    = {-1, 1, 0, 0};
     const int colMove[4] = {0, 0, -1, 1};
@@ -172,7 +159,6 @@ int getNeighbors(int row, int column, cell neighbors[4]) {
     return neighborCount;
 }
 
-// mark the cell as visited
 void markVisited(int row, int column) {
     if (!isInside(row, column)) {
         return;
@@ -183,7 +169,6 @@ void markVisited(int row, int column) {
     }
 }
 
-// mark the cell as part of the final path
 void markPath(int row, int column) {
     if (!isInside(row, column)) {
         return;
@@ -193,24 +178,20 @@ void markPath(int row, int column) {
     }
 }
 
-// save the cell in the list AND in the tree
 bool recordCell(const cell& cellValue) {
     insertAtEnd(cellValue);
     root = insertTree(root, cellValue, mazeColumns);
     return true;
 }
 
-// search a visited cell in the tree
 bool searchVisited(int cellKey, cell& foundCell) {
     return findCell(root, cellKey, foundCell);
 }
 
-// number of recorded cells
 int visitedCount() {
     return listSize();
 }
 
-// print the three traversals of the tree
 void displayTraversals() {
     if (root == NULL) {
         cout << "[MAZE] No exploration has been recorded yet." << endl;
@@ -225,7 +206,6 @@ void displayTraversals() {
     cout << endl;
 }
 
-// clear the marks , the list , the tree , the stack and the queue
 void resetMaze() {
     for (int row = 0; row < mazeRows; ++row) {
         for (int column = 0; column < mazeColumns; ++column) {
@@ -239,7 +219,6 @@ void resetMaze() {
     resetQueue();
 }
 
-// load one of the sample mazes (1 , 2 , 3)
 bool loadMaze(int sampleNumber) {
     if (sampleNumber == 1) {
         const char* rows[7] = {

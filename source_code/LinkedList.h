@@ -1,10 +1,6 @@
-// LinkedList.h : visited cells record (member 3)
-// include this file after BST.h   (no include guards)
-
 #include <iostream>
 using namespace std;
 
-// node structure of the linked list
 struct node {
     cell  data;
     node* next;
@@ -15,7 +11,6 @@ static int  listCount = 0;
 
 bool searchList(int cellKey, cell& foundCell);
 
-// insert a cell at the end of the list
 bool insertAtEnd(const cell& cellValue) {
     cell existingCell;
     if (searchList(cellValue.cellKey, existingCell)) {
@@ -41,7 +36,6 @@ bool insertAtEnd(const cell& cellValue) {
     return true;
 }
 
-// delete a node by its key
 bool deleteByKey(int cellKey) {
     if (head == NULL) {
         cout << "[LIST] Delete failed: the list is empty." << endl;
@@ -75,7 +69,6 @@ bool deleteByKey(int cellKey) {
     return true;
 }
 
-// update a record and keep its place in the list
 bool updateByKey(int oldCellKey, const cell& newCell) {
     node* current = head;
     while (current != NULL && current->data.cellKey != oldCellKey) {
@@ -94,7 +87,6 @@ bool updateByKey(int oldCellKey, const cell& newCell) {
     return true;
 }
 
-// search a node by its key
 bool searchList(int cellKey, cell& foundCell) {
     node* current = head;
     while (current != NULL) {
@@ -107,7 +99,6 @@ bool searchList(int cellKey, cell& foundCell) {
     return false;
 }
 
-// display the whole list
 void displayList() {
     if (head == NULL) {
         cout << "[LIST] The visited-cell record is empty." << endl;
@@ -125,17 +116,14 @@ void displayList() {
     }
 }
 
-// number of nodes in the list
 int listSize() {
     return listCount;
 }
 
-// check if the list is empty
 bool isListEmpty() {
     return head == NULL;
 }
 
-// delete the whole list
 node* clearList() {
     node* current = head;
     while (current != NULL) {

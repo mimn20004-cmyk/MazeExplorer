@@ -1,13 +1,9 @@
-// BFS.h : breadth first search , shortest path (member 2)
-// include this file after Maze.h   (no include guards)
-
 #include <iostream>
 using namespace std;
 
 static int  parentBFS[MAX_MAZE][MAX_MAZE];
 static bool discoveredBFS[MAX_MAZE][MAX_MAZE];
 
-// reset the BFS arrays and the queue
 void resetBFS() {
     for (int row = 0; row < mazeRows; ++row) {
         for (int column = 0; column < mazeColumns; ++column) {
@@ -18,7 +14,6 @@ void resetBFS() {
     resetQueue();
 }
 
-// rebuild the shortest path from the end to the start and mark it
 int buildBFSPath(cell endCell) {
     resetStack();
     cell currentCell = endCell;
@@ -48,7 +43,6 @@ int buildBFSPath(cell endCell) {
     return pathLength;
 }
 
-// print the path from the start to the end
 void printBFSPath(cell endCell) {
     resetStack();
     cell currentCell = endCell;
@@ -80,7 +74,6 @@ void printBFSPath(cell endCell) {
     cout << endl;
 }
 
-// run BFS on the current maze
 bool runBFS() {
     resetMaze();
     resetBFS();

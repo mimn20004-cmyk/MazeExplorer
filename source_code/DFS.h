@@ -1,13 +1,9 @@
-// DFS.h : depth first search with backtracking (member 1)
-// include this file after Maze.h   (no include guards)
-
 #include <iostream>
 using namespace std;
 
 static int  parentDFS[MAX_MAZE][MAX_MAZE];
 static bool visitedDFS[MAX_MAZE][MAX_MAZE];
 
-// reset the DFS arrays and the stack
 void resetDFS() {
     for (int row = 0; row < mazeRows; ++row) {
         for (int column = 0; column < mazeColumns; ++column) {
@@ -18,7 +14,6 @@ void resetDFS() {
     resetStack();
 }
 
-// rebuild the path from the end to the start and mark it
 int buildDFSPath(cell endCell) {
     resetStack();
     cell currentCell = endCell;
@@ -48,7 +43,6 @@ int buildDFSPath(cell endCell) {
     return pathLength;
 }
 
-// print the path from the start to the end
 void printDFSPath(cell endCell) {
     resetStack();
     cell currentCell = endCell;
@@ -80,7 +74,6 @@ void printDFSPath(cell endCell) {
     cout << endl;
 }
 
-// run DFS on the current maze
 bool runDFS() {
     resetMaze();
     resetDFS();

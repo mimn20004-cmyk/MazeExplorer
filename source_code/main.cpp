@@ -1,6 +1,3 @@
-// main.cpp : menu and integration (member 5)
-// g++ -std=c++17 -Wall -Wextra -o MazeExplorer main.cpp
-
 #include <iostream>
 using namespace std;
 #include <sstream>
@@ -14,7 +11,6 @@ using namespace std;
 #include "DFS.h"
 #include "BFS.h"
 
-// main menu
 void displayMenu() {
     cout << "\n+-------------------------------------------------------------+\n"
          << "|      CS212 - PROJECT #81 : MAZE EXPLORATION CONSOLE         |\n"
@@ -35,7 +31,6 @@ void displayMenu() {
          << "Enter your choice: ";
 }
 
-// read an integer from the user ( safe on bad input )
 bool readInt(const string& prompt, int& value) {
     cout << prompt;
     string inputLine;
@@ -53,7 +48,6 @@ bool readInt(const string& prompt, int& value) {
     return true;
 }
 
-// menu option 2 : run DFS and display the maze
 void handleDFS() {
     cout << "\n[MAIN] Running DFS ..." << endl;
     setTreeQuiet(true);
@@ -66,7 +60,6 @@ void handleDFS() {
     }
 }
 
-// menu option 3 : run BFS and display the maze
 void handleBFS() {
     cout << "\n[MAIN] Running BFS ..." << endl;
     setTreeQuiet(true);
@@ -79,7 +72,6 @@ void handleBFS() {
     }
 }
 
-// menu option 5 : search a cell in the tree
 void handleSearch() {
     int row = 0;
     int column = 0;
@@ -104,7 +96,6 @@ void handleSearch() {
     }
 }
 
-// menu option 10 : remove a cell from the list and the tree
 void handleRemove() {
     int row    = 0;
     int column = 0;
@@ -142,7 +133,6 @@ void handleRemove() {
          << " , visited cells = " << visitedCount() << endl;
 }
 
-// menu option 9 : load another sample maze
 void handleLoad() {
     int sampleNumber = 0;
     if (!readInt("  Sample number (1 small / 2 big / 3 no solution): ", sampleNumber)) {
@@ -155,7 +145,6 @@ void handleLoad() {
     }
 }
 
-// menu option 11 : update a record and keep the record consistent
 void handleUpdate() {
     int oldRow    = 0;
     int oldColumn = 0;

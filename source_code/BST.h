@@ -1,18 +1,16 @@
-// BST.h : binary search tree for the visited cells (member 4)
-
 #include <iostream>
 using namespace std;
 #include <cstddef>
 
-const int MAX_MAZE     = 50;                      // max rows / cols of the maze
+const int MAX_MAZE     = 50;                     
 const int DEFAULT_COLS = 8;
-const int MAX_NODES    = MAX_MAZE * MAX_MAZE;     // max cells in the tree = 2500
+const int MAX_NODES    = MAX_MAZE * MAX_MAZE;    
 
 static int treeCount = 0;
 
 static bool treeQuiet = false;
 
-// turn the tree messages off while DFS / BFS run
+
 void setTreeQuiet(bool isQuiet) {
     treeQuiet = isQuiet;
 }
@@ -24,12 +22,11 @@ struct cell {
     int cellKey;
 };
 
-// cellKey = row * columns + column  (zero based)
 int calculateKey(int row, int column, int numberOfColumns) {
     return row * numberOfColumns + column;
 }
 
-// Node structure of the binary search tree
+
 struct Node {
     cell      data;
     Node* leftChild;
@@ -40,7 +37,6 @@ struct Node {
     }
 };
 
-// check the cell values before inserting
 bool validateCell(const cell& cellValue, int numberOfColumns) {
     if (cellValue.row < 0 || cellValue.row >= MAX_MAZE) {
         cout << "[BST] Invalid row " << cellValue.row
@@ -63,22 +59,18 @@ bool validateCell(const cell& cellValue, int numberOfColumns) {
     return true;
 }
 
-// number of nodes in the tree (kept in O(1))
 int treeSize() {
     return treeCount;
 }
 
-// check if the tree is empty
 bool isTreeEmpty(Node* root) {
     return root == NULL;
 }
 
-// check if the tree reached its capacity
 bool isTreeFull() {
     return treeCount >= MAX_NODES;
 }
 
-// insert a cell by its row and column
 Node* insertTree(Node* root, const cell& cellValue, int numberOfColumns) {
     if (!validateCell(cellValue, numberOfColumns)) {
         cout << "[BST] Insert rejected: the cell data is not valid." << endl;
@@ -135,7 +127,6 @@ Node* insertTree(Node* root, const cell& cellValue, int numberOfColumns) {
     return root;
 }
 
-// insert a cell record in the tree
 Node* insertTree(Node* root, int row, int column, int numberOfColumns) {
     cell cellValue;
     cellValue.row     = row;
@@ -144,7 +135,6 @@ Node* insertTree(Node* root, int row, int column, int numberOfColumns) {
     return insertTree(root, cellValue, numberOfColumns);
 }
 
-// delete a cell by its key  (3 cases)
 Node* deleteTree(Node* root, int cellKey) {
     if (root == NULL) {
         cout << "[BST] Delete failed: the tree is empty." << endl;
@@ -218,7 +208,6 @@ Node* deleteTree(Node* root, int cellKey) {
     return root;
 }
 
-// search a key in the tree
 Node* searchTree(Node* root, int cellKey) {
     Node* current = root;
     while (current != NULL && current->data.cellKey != cellKey) {
@@ -232,7 +221,6 @@ Node* searchTree(Node* root, int cellKey) {
     return current;
 }
 
-// search a key and return the whole cell record
 bool findCell(Node* root, int cellKey, cell& foundCell) {
     Node* foundNode = searchTree(root, cellKey);
     if (foundNode == NULL) {
@@ -242,7 +230,6 @@ bool findCell(Node* root, int cellKey, cell& foundCell) {
     return true;
 }
 
-// inorder : left , root , right  (sorted by key)
 void inorder(Node* root) {
     if (root == NULL) {
         cout << "[BST] Inorder traversal: the tree is empty." << endl;
@@ -258,7 +245,6 @@ void inorder(Node* root) {
     }
 }
 
-// preorder : root , left , right
 void preorder(Node* root) {
     if (root == NULL) {
         cout << "[BST] Preorder traversal: the tree is empty." << endl;
@@ -274,7 +260,6 @@ void preorder(Node* root) {
     }
 }
 
-// postorder : left , right , root
 void postorder(Node* root) {
     if (root == NULL) {
         cout << "[BST] Postorder traversal: the tree is empty." << endl;
@@ -290,7 +275,6 @@ void postorder(Node* root) {
          << ") key=" << root->data.cellKey << "   ";
 }
 
-// delete the whole tree
 Node* clearTree(Node* root) {
     if (root == NULL) {
         treeCount = 0;
