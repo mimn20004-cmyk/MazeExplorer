@@ -133,7 +133,7 @@ Node* insertTree(Node* root, int row, int column, int numberOfColumns) {
     cellValue.column  = column;
     cellValue.cellKey = calculateKey(row, column, numberOfColumns);
     return insertTree(root, cellValue, numberOfColumns);
-}
+} 
 
 Node* deleteTree(Node* root, int cellKey) {
     if (root == NULL) {
